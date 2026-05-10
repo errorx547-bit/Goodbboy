@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GOOD BOY ∞</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Arial Black', 'Helvetica', sans-serif;
+  }
+
+  .infinity-wrap {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Efect neon galben - text mare */
+  .neon-text {
+    fill: #ffe600;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    filter:
+      drop-shadow(0 0 3px #ffe600)
+      drop-shadow(0 0 8px #ffe600)
+      drop-shadow(0 0 16px #ffd000)
+      drop-shadow(0 0 28px #ffae00)
+      drop-shadow(0 0 40px #ff8800);
+  }
+
+  /* Pulsație neon */
+  .pulse {
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.78; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="infinity-wrap">
+    <!-- viewBox mai mare ca să umple ecranul -->
+    <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <!-- Traseul în formă de infinit (∞), mărit -->
+        <path id="infinityPath"
+              d="M 200,250
+                 C 200,80 480,80 500,250
+                 C 520,420 800,420 800,250
+                 C 800,80 520,80 500,250
+                 C 480,420 200,420 200,250 Z"
+              fill="none"/>
+      </defs>
+
+      <!-- Textul „GOOD BOY •" care formează infinitul -->
+      <text class="neon-text pulse">
+        <textPath href="#infinityPath" startOffset="0">
+         GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY • GOOD BOY •
+          <animate attributeName="startOffset"
+                   from="0%" to="100%"
+                   dur="20s"
+                   repeatCount="indefinite"/>
+        </textPath>
+      </text>
+    </svg>
+  </div>
+
+</body>
+</html>
